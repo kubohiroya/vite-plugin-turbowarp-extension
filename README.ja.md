@@ -24,7 +24,7 @@ Vite 6や7のままのプロジェクトは0.2.x系を使い続けてくださ�
 ## インストール
 
 ```bash
-npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@0.12.0
+npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.0.0
 ```
 
 ## 使い方
@@ -221,8 +221,12 @@ packageアーカイブの検証を実行します。
 
 ## リリース
 
-versionのsource of truthは`package.json`です。このpackage versionに対するreleaseタグは`v0.12.0`と
+versionのsource of truthは`package.json`です。このpackage versionに対するreleaseタグは`v1.0.0`と
 一致する必要があります。
+
+1.0.0 からはセマンティックバージョニングに従います。修正は patch、互換のある機能の追加は minor、
+プラグインのオプションや上に挙げた出力の契約を変えるものは major で出します。`^1.0.0` で指定すれば、
+利用側の package.json を書き換えずに修正と機能の追加を受け取れます。
 
 公開前に次を実行します。
 
