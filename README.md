@@ -23,7 +23,7 @@ Projects still on Vite 6 or 7 should stay on 0.2.x.
 ## Installation
 
 ```bash
-npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@0.12.0
+npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.0.0
 ```
 
 ## Usage
@@ -218,7 +218,9 @@ pnpm run check
 
 ## Release
 
-`package.json` is the version source of truth. The release tag must match `v0.12.0` for this package version.
+`package.json` is the version source of truth. The release tag must match `v1.0.0` for this package version.
+
+From 1.0.0 the package follows semantic versioning: fixes are patch releases, compatible additions are minor releases, and changes to the plugin options or to the output contract listed above are major releases. A `^1.0.0` range keeps receiving fixes and additions without editing the dependent package.
 
 Before publishing:
 
