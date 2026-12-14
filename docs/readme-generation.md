@@ -49,6 +49,20 @@ const updated = replaceGeneratedBlockSection(readme, generated);
 await writeFile(path, updated);
 ```
 
+## Section options
+
+`generateBlockDocumentationMarkdown()`, `replaceGeneratedBlockSection()` and `assertGeneratedBlockSectionCurrent()` accept the same optional `ReadmeBlockSectionOptions`:
+
+| option | default | effect |
+| --- | --- | --- |
+| `heading` | `'## Blocks'` | the heading line of the generated section |
+| `beginMarker` | `<!-- BEGIN GENERATED BLOCKS -->` | the marker that starts the replaced region (`DEFAULT_BEGIN_MARKER`) |
+| `endMarker` | `<!-- END GENERATED BLOCKS -->` | the marker that ends the replaced region (`DEFAULT_END_MARKER`) |
+
+Pass the same options to all three functions so that generation and the CI check agree.
+
+A `'---'` entry in the block list inserts a horizontal rule between groups of blocks. The `blockType` of an entry is one of `command`, `reporter`, `boolean` and `hat`. An empty `opcode` or `text` throws a `TypeError`.
+
 ## CI validation
 
 Use `assertGeneratedBlockSectionCurrent()` to fail CI when the checked-in README no longer matches the block documentation definition.

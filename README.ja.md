@@ -174,6 +174,26 @@ minify後に連結されます。したがってbundlerの`output.banner`では�
 削除し、legal commentは位置を移動させてしまうからです。詳細は
 [docs/architecture.md](docs/architecture.md)を参照してください。
 
+## entryとtargetオプション
+
+ここまでのオプションのほかに、次の2つを指定できます。
+
+| オプション | 型 | 既定値 | 効果 |
+| --- | --- | --- | --- |
+| `entry` | `string` | `'src/index.ts'` | Viteの`build.lib.entry`に渡す拡張機能のentryファイル |
+| `target` | `string` | `'es2020'` | 出力の`build.target` |
+
+`fileName`は必須で、`.js`で終わる必要があります。出力される単一ファイルの名前にもなります。
+
+## Viteを使わずに使う
+
+独自にバンドルするツール向けに、次の関数をexportしています。
+
+- `createTurboWarpBundle(options, source)`は、バンドル済みの`source`に、プラグインと同じheader・prelude・`(function (Scratch) { ... })(Scratch);`のwrapperを付けます。
+- `validateBundleCode(source, fail?)`は、生成コードに後述のビルドの保証を適用します。有効なJavaScriptであること、`import`・`export`構文を含まないこと、`Scratch.extensions.register(...)`の呼び出しがちょうど1つであることを調べます。`fail`はメッセージを受け取って必ず例外を投げる関数で、省略時は`Error`を投げます。
+
+`UNSANDBOXED_REQUIREMENTS`は指定できる`unsandboxed`の値の一覧、`DEFAULT_SANDBOXED_NOTICES`は`sandboxedGuard`が使う英語・日本語の注意書きです。
+
 ## ビルドの保証
 
 このプラグインは、次に該当するビルドを拒否します。
