@@ -17,7 +17,7 @@ TypeScriptのプロジェクトを単一ファイルのTurboWarp拡張機能と�
 
 ## 動作条件
 
-- Node.js `>=24`（TypeScriptのリポジトリscriptをフラグなしで実行でき、Vite 7以降の要件も満たします）
+- Node.js `^22.18.0 || >=24`（TypeScriptのリポジトリscriptをフラグなしで実行でき、Vite 7以降の要件も満たします）
 - Vite 8以降
 - `vite build`を使うESMプロジェクト
 
