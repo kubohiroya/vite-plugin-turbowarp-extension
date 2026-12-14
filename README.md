@@ -174,6 +174,26 @@ prelude are concatenated after minification, so neither can be carried by the bu
 `output.banner` — the minifier removes plain comments and relocates legal comments. See
 [docs/architecture.md](docs/architecture.md) for the details.
 
+## Entry and target options
+
+Two more options are available besides the ones above:
+
+| option | type | default | effect |
+| --- | --- | --- | --- |
+| `entry` | `string` | `'src/index.ts'` | the extension entry file passed to Vite's `build.lib.entry` |
+| `target` | `string` | `'es2020'` | the `build.target` of the output |
+
+`fileName` is required and must end in `.js`; it is also the name of the single output file.
+
+## Using the bundler without Vite
+
+Two helpers are exported for tools that bundle on their own:
+
+- `createTurboWarpBundle(options, source)` wraps an already-bundled `source` with the same header, prelude and `(function (Scratch) { ... })(Scratch);` wrapper the plugin produces.
+- `validateBundleCode(source, fail?)` applies the build guarantees below to generated code: it must be valid JavaScript, contain no `import` or `export` syntax, and contain exactly one `Scratch.extensions.register(...)` call. `fail` receives the message and must throw; by default an `Error` is thrown.
+
+`UNSANDBOXED_REQUIREMENTS` lists the accepted `unsandboxed` values, and `DEFAULT_SANDBOXED_NOTICES` holds the English and Japanese notices used by `sandboxedGuard`.
+
 ## Build guarantees
 
 The plugin rejects builds that:
