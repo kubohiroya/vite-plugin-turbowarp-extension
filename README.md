@@ -16,7 +16,7 @@ This package is not a TurboWarp extension by itself. It is the build plugin used
 
 ## Requirements
 
-- Node.js `>=24` (it runs the TypeScript repository scripts without a flag and satisfies Vite 7 and later)
+- Node.js `^22.18.0 || >=24` (it runs the TypeScript repository scripts without a flag and satisfies Vite 7 and later)
 - Vite 8 or later
 - an ESM project using `vite build`
 

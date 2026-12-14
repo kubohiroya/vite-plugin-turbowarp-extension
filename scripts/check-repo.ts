@@ -37,9 +37,9 @@ interface PackResult {
 const execFileAsync = promisify(execFile);
 const errors: string[] = [];
 
-// The family supports Node 24 and later. It runs TypeScript sources without a flag,
-// which the repository scripts rely on, and satisfies Vite 7 and later.
-const NODE_ENGINE_RANGE = '>=24';
+// The family supports Node 22.18 and later. From 22.18 Node runs TypeScript sources without a
+// flag, which the repository scripts rely on, and it satisfies Vite 8.
+const NODE_ENGINE_RANGE = '^22.18.0 || >=24';
 
 // Vite 8 replaced Rollup with Rolldown; the plugin targets that build pipeline only.
 const VITE_PEER_RANGE = '>=8.0.0';
