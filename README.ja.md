@@ -24,7 +24,7 @@ Vite 6や7のままのプロジェクトは0.2.x系を使い続けてくださ�
 ## インストール
 
 ```bash
-npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.0.0
+npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.0.1
 ```
 
 ## 使い方
