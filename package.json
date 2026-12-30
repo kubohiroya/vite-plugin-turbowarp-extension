@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/vite-plugin-turbowarp-extension",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "A Vite plugin for building TypeScript projects as single-file TurboWarp extensions.",
   "type": "module",
   "license": "MPL-2.0",
