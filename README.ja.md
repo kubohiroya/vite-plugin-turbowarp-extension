@@ -28,7 +28,7 @@ Vite 6や7のままのプロジェクトは0.2.x系を使い続けてくださ�
 ## インストール
 
 ```bash
-npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.0.2
+npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.1.0
 ```
 
 ## 使い方
@@ -83,6 +83,27 @@ vite build
 
 })(Scratch);
 ```
+
+### 版と公開元
+
+作品はコードそのものを保存することがあり、その場合は版を示すアドレスが残りません。任意の`package`を指定すると、
+コードの先頭に版と公開元を記録します。`package.json`をそのまま渡せます。
+
+```ts
+import packageJson from './package.json' with {type: 'json'};
+
+// 上のturboWarpExtensionの設定に加えます。
+package: packageJson
+```
+
+```js
+// License: MPL-2.0
+// Version: 1.2.0
+// Package: @example/turbowarp-example
+// Repository: https://github.com/example/turbowarp-example
+```
+
+これらの行はLicenseとUnsandboxedの後に並びます。リポジトリはGitHubのアドレスのときだけ書きます。未指定の場合の出力は従来と同じです。`header`で全体を置き換える場合はこれらの行も置き換わり、コールバックは`metadata.package`を受け取ります。版はファイルの一部なので、版を変えたら再ビルドしてください。
 
 ### 説明文の多言語化
 

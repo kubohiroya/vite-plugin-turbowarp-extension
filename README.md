@@ -27,7 +27,7 @@ Projects still on Vite 6 or 7 should stay on 0.2.x.
 ## Installation
 
 ```bash
-npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.0.2
+npm install --save-dev @kubohiroya/vite-plugin-turbowarp-extension@1.1.0
 ```
 
 ## Usage
@@ -82,6 +82,29 @@ The generated file has the following outer structure:
 
 })(Scratch);
 ```
+
+### Version and source
+
+A project can hold the code itself, with no address to tell its version from. The optional `package`
+records it. `package.json` can be passed as it is.
+
+```ts
+import packageJson from './package.json' with {type: 'json'};
+
+// Add to the turboWarpExtension options shown above.
+package: packageJson
+```
+
+```js
+// License: MPL-2.0
+// Version: 1.2.0
+// Package: @example/turbowarp-example
+// Repository: https://github.com/example/turbowarp-example
+```
+
+The lines follow License and Unsandboxed. The repository is written only for a GitHub address.
+Without this option the output is unchanged. A custom `header` replaces these lines too; callbacks
+receive `metadata.package`. The version is part of the file, so rebuild after changing it.
 
 ### Localized descriptions
 

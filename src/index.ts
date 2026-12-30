@@ -24,6 +24,16 @@ export interface TurboWarpExtensionMetadata {
   license: string;
   /** Present only when the `unsandboxed` option is set. */
   unsandboxed?: TurboWarpUnsandboxedRequirement;
+  /** Present only when the `package` option is set. */
+  package?: TurboWarpExtensionPackage;
+}
+
+/** Where the extension is published. `package.json` fits as it is; other fields are ignored. */
+export interface TurboWarpExtensionPackage {
+  name: string;
+  version: string;
+  /** Written only when it is a GitHub address, as `https://github.com/<owner>/<name>`. */
+  repository?: string | {readonly url: string};
 }
 
 /**
@@ -297,10 +307,28 @@ function createHeader(options: TurboWarpExtensionOptions): string {
     `// By: ${options.author}`,
     `// License: ${options.license}`,
     ...(options.unsandboxed === undefined ? [] : [`// Unsandboxed: ${options.unsandboxed}`]),
+    ...packageLines(options.package),
     ...Object.entries(options.descriptions ?? {})
       .sort(([a], [b]) => a.toLowerCase().localeCompare(b.toLowerCase(), 'en'))
       .map(([locale, description]) => `// Description[${locale.toLowerCase()}]: ${description}`)
   ].join('\n');
+}
+
+/** A project may hold only the code. These lines then tell an editor the version and its source. */
+function packageLines(published: TurboWarpExtensionPackage | undefined): string[] {
+  if (published === undefined) return [];
+  const repository = repositoryAddress(published.repository);
+  return [
+    `// Version: ${published.version}`,
+    `// Package: ${published.name}`,
+    ...(repository === undefined ? [] : [`// Repository: ${repository}`])
+  ];
+}
+
+function repositoryAddress(repository: TurboWarpExtensionPackage['repository']): string | undefined {
+  const url = typeof repository === 'object' ? repository.url : repository;
+  const match = /^(?:git\+)?https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url ?? '');
+  return match ? `https://github.com/${match[1]}/${match[2]}` : undefined;
 }
 
 function createMetadata(
@@ -313,7 +341,8 @@ function createMetadata(
     ...(options.descriptions === undefined ? {} : {descriptions: {...options.descriptions}}),
     author: options.author,
     license: options.license,
-    ...(options.unsandboxed === undefined ? {} : {unsandboxed: options.unsandboxed})
+    ...(options.unsandboxed === undefined ? {} : {unsandboxed: options.unsandboxed}),
+    ...(options.package === undefined ? {} : {package: options.package})
   };
 }
 
@@ -501,6 +530,20 @@ function validateOptions(options: TurboWarpExtensionOptions): void {
         (value) => JSON.stringify(value)
       ).join(', ')}, but got ${JSON.stringify(options.unsandboxed)}.`
     );
+  }
+
+  if (options.package !== undefined) {
+    const {name, version, repository} = options.package ?? {};
+    if (typeof name !== 'string' || !/^(?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/.test(name)) {
+      throw new TypeError('TurboWarp extension option "package" needs an npm package name.');
+    }
+    if (typeof version !== 'string' || !/^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/.test(version)) {
+      throw new TypeError('TurboWarp extension option "package" needs an exact version.');
+    }
+    const url = typeof repository === 'object' && repository !== null ? repository.url : repository;
+    if (url !== undefined && typeof url !== 'string') {
+      throw new TypeError('TurboWarp extension option "package" needs a repository address or none.');
+    }
   }
 
   if (options.sandboxedGuard !== undefined && typeof options.sandboxedGuard !== 'boolean') {
