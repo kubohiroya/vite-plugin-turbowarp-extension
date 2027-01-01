@@ -36,7 +36,7 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "packageManager": "pnpm@11.28.8",
+  "packageManager": "pnpm@12.31.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
